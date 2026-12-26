@@ -35,4 +35,12 @@ public class GlobalExceptionHandler {
         log.warn("Validation failed: {}", errors);
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, errors);
     }
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleUnexpectedError(Exception ex) {
+        log.error("Unexpected internal error", ex);
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error. Try again later"
+        );
+    }
 }
