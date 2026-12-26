@@ -1,9 +1,7 @@
 package com.asms.testtask.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -14,6 +12,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Getter
 public class CryptoRateNote {
 
     @Id
@@ -31,7 +30,7 @@ public class CryptoRateNote {
 
     @PrePersist
     public void onCreate() {
-        if(this.fetchedAt == null) {
+        if (this.fetchedAt == null) {
             this.fetchedAt = Instant.now();
         }
     }

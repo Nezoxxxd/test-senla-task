@@ -15,6 +15,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    open-in-view: false
 
   flyway:
     enabled: true
@@ -32,4 +33,5 @@ logging:
 binance:
   api:
     base-url: https://api.binance.com
-    poll-interval: ${BINANCE_POLL_INTERVAL}
+    symbol: ${BINANCE_SYMBOL:BNBUSDT}
+    poll-interval: ${BINANCE_POLL_INTERVAL:PT30S}

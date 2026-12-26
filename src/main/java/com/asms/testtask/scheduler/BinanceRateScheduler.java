@@ -6,6 +6,7 @@ import com.asms.testtask.entity.CryptoRateNote;
 import com.asms.testtask.repository.CryptoRateNoteRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -17,10 +18,11 @@ public class BinanceRateScheduler {
     private final BinanceClient binanceClient;
     private final CryptoRateNoteRepository repository;
 
+    @Value("${binance.api.symbol}")
+    private String symbol;
+
     @Scheduled(fixedDelayString = "${binance.api.poll-interval}")
     public void pollRate() {
-        final String symbol = "BNBUSDT";
-
         try {
             BinanceAvgPriceResponse response = binanceClient.getAvgPrice(symbol);
 
@@ -30,7 +32,7 @@ public class BinanceRateScheduler {
             }
 
             CryptoRateNote note = CryptoRateNote.builder()
-                    .symbol(symbol)
+                    .symbol(symbol.trim().toUpperCase())
                     .price(response.price())
                     .build();
 
