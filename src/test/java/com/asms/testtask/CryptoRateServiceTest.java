@@ -1,4 +1,4 @@
-package com.asms.testtask.service;
+package com.asms.testtask;
 
 import com.asms.testtask.dto.AveragePriceResponse;
 import com.asms.testtask.dto.PriceTrend;
