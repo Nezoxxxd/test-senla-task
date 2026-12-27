@@ -2,16 +2,16 @@ package com.asms.testtask.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public record RateTrendResponse(
         String symbol,
 
         @JsonProperty("start_date")
-        LocalDateTime startDate,
+        LocalDate startDate,
 
         @JsonProperty("end_date")
-        LocalDateTime endDate,
+        LocalDate endDate,
         PriceTrend trend
 ) {
 }

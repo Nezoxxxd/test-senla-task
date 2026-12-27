@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.ZoneOffset;
 
 @Slf4j
@@ -111,8 +111,8 @@ public class CryptoRateServiceImpl implements CryptoRateService {
 
         return new RateTrendResponse(
                 formattedSymbol,
-                LocalDateTime.ofInstant(from, ZoneOffset.UTC),
-                LocalDateTime.ofInstant(to, ZoneOffset.UTC),
+                LocalDate.ofInstant(from, ZoneOffset.UTC),
+                LocalDate.ofInstant(to, ZoneOffset.UTC),
                 trend
         );
     }

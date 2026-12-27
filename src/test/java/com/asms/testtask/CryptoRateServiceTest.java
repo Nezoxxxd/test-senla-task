@@ -20,7 +20,7 @@ import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -145,8 +145,8 @@ class CryptoRateServiceTest {
         RateTrendResponse trendResponse = service.getPriceTrend("BNBUSDT", from, to);
 
         assertThat(trendResponse.trend()).isEqualTo(PriceTrend.UPWARD);
-        assertThat(trendResponse.startDate()).isEqualTo(LocalDateTime.of(2026, 12, 27, 10, 0));
-        assertThat(trendResponse.endDate()).isEqualTo(LocalDateTime.of(2026, 12, 27, 12, 0));
+        assertThat(trendResponse.startDate()).isEqualTo(LocalDate.of(2026, 12, 27));
+        assertThat(trendResponse.endDate()).isEqualTo(LocalDate.of(2026, 12, 27));
     }
 
     @Test
